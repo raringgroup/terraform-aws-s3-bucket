@@ -1,3 +1,24 @@
+## ----------------------------------------------------------------------------
+## Copyright 2026 Raring Group LLC
+##
+## Licensed under the Apache License, Version 2.0 (the "License");
+## you may not use this file except in compliance with the License.
+## You may obtain a copy of the License at
+##
+##     http://www.apache.org/licenses/LICENSE-2.0
+##
+## Unless required by applicable law or agreed to in writing, software
+## distributed under the License is distributed on an "AS IS" BASIS,
+## WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+## See the License for the specific language governing permissions and
+## limitations under the License.
+## ----------------------------------------------------------------------------
+##
+##  examples/complete/variables.tf
+##
+##  Input variables.
+## ----------------------------------------------------------------------------
+
 variable "acl" {
   type        = string
   default     = "private"
@@ -99,12 +120,6 @@ variable "source_policy_documents" {
   type        = list(string)
   default     = null
   description = "List of IAM policy documents that are merged together into the exported document. Statements defined in source_policy_documents or source_json must have unique sids. Statements with the same sid from documents assigned to the override_json and override_policy_documents arguments will override source statements."
-}
-
-variable "region" {
-  type        = string
-  default     = ""
-  description = "If specified, the AWS region this bucket should reside in. Otherwise, the region used by the callee"
 }
 
 variable "force_destroy" {

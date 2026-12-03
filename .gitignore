@@ -10,11 +10,14 @@
 .idea
 *.iml
 
-# Build harness files
-.build-harness
-build-harness
 
 # Editor and merge files
 *.orig
 *.draft
 *~
+
+# Additional ignores
+*.tfstate.backup
+crash.log
+test.log
+.DS_Store

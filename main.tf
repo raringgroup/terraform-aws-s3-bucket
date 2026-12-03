@@ -1,3 +1,22 @@
+## ----------------------------------------------------------------------------
+## Copyright 2026 Raring Group LLC
+## Copyright 2019-2023 Cloud Posse, LLC
+##
+## Licensed under the Apache License, Version 2.0 (the "License");
+## you may not use this file except in compliance with the License.
+## You may obtain a copy of the License at
+##
+##     http://www.apache.org/licenses/LICENSE-2.0
+##
+## Unless required by applicable law or agreed to in writing, software
+## distributed under the License is distributed on an "AS IS" BASIS,
+## WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+## See the License for the specific language governing permissions and
+## limitations under the License.
+##
+## Modified from upstream terraform-aws-s3-bucket (https://github.com/cloudposse/terraform-aws-s3-bucket) by Raring Group LLC.
+## ----------------------------------------------------------------------------
+
 locals {
   enabled   = module.context.enabled
   partition = join("", data.aws_partition.current.*.partition)
@@ -309,14 +328,13 @@ resource "aws_s3_bucket_object_lock_configuration" "default" {
 }
 
 module "s3_user" {
-  source  = "cloudposse/iam-s3-user/aws"
-  version = "0.15.10"
+  source = "git::https://github.com/raringgroup/terraform-aws-iam-s3-user.git?ref=v0.1.0"
 
   enabled      = local.enabled && var.user_enabled
   s3_actions   = var.allowed_bucket_actions
   s3_resources = ["${join("", aws_s3_bucket.default.*.arn)}/*", join("", aws_s3_bucket.default.*.arn)]
 
-  context = module.context.legacy
+  context = module.context.self
 }
 
 data "aws_iam_policy_document" "bucket_policy" {

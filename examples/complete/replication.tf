@@ -1,3 +1,24 @@
+## ----------------------------------------------------------------------------
+## Copyright 2026 Raring Group LLC
+##
+## Licensed under the Apache License, Version 2.0 (the "License");
+## you may not use this file except in compliance with the License.
+## You may obtain a copy of the License at
+##
+##     http://www.apache.org/licenses/LICENSE-2.0
+##
+## Unless required by applicable law or agreed to in writing, software
+## distributed under the License is distributed on an "AS IS" BASIS,
+## WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+## See the License for the specific language governing permissions and
+## limitations under the License.
+## ----------------------------------------------------------------------------
+##
+##  examples/complete/replication.tf
+##
+##  replication resources.
+## ----------------------------------------------------------------------------
+
 locals {
   s3_replication_enabled = var.s3_replication_enabled
   s3_replication_rules = local.s3_replication_enabled ? [
@@ -42,7 +63,7 @@ module "s3_bucket_replication_target" {
   s3_replication_source_roles = [module.s3_bucket.replication_role_arn]
 
   attributes = ["target"]
-  context    = module.this.context
+  context    = module.context.self
 }
 
 module "s3_bucket_replication_target_extra" {
@@ -57,5 +78,5 @@ module "s3_bucket_replication_target_extra" {
   s3_replication_source_roles = [module.s3_bucket.replication_role_arn]
 
   attributes = ["target", "extra"]
-  context    = module.this.context
+  context    = module.context.self
 }
