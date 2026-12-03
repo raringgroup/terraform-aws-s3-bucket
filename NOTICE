@@ -11,3 +11,4 @@ Modifications by Raring Group LLC (compared with upstream v2.0.3):
   - context.tf renamed to _context.tf and cloudposse/label/null replaced by terraform-null-context (adds project, region and domain_name inputs);
   - added create_bucket_policy, blocked_encryption_types and enable_mfa_delete inputs, a default access-logging prefix, and raised provider/Terraform minimums;
   - removed variables-deprecated.tf and the lifecycle rule normalization; added modules/build-artifacts and modules/terraform-state.
+  - replaced cloudposse/iam-s3-user/aws with the Raring Group module terraform-aws-iam-s3-user (v0.1.0), passed module.context.self instead of the legacy context.
